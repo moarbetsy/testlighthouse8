@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Brown - Sr. Product Designer</title>
+    <meta name="description" content="Portfolio of Jay Brown, a Sr. Product Designer based in Charlotte, NC.">
+    <link rel="canonical" href="https://jaybrown.design">
+
+    <!-- SECURITY: CSP -->
+    <!-- 
+    SECURITY EXCEPTION: Single-file CSP
+    Constraint: Hash cannot be computed by LLM
+    Temporary allowance: 'unsafe-inline'
+    Action required: Replace with sha384 hash before production
+    -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' https://framerusercontent.com;
+        media-src 'self' https://framerusercontent.com;
+        connect-src 'self';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
+    <!-- PRELOAD CRITICAL ASSETS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="https://framerusercontent.com/images/JQqsD7xecQfWDLwoSTpvjAMyVw.png?scale-down-to=512" fetchpriority="high">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET & VARIABLES */
+        :root {
+            --font-display: 'Inter Tight', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --color-bg: #ffffff;
+            --color-text-main: #0e0e0e;
+            --color-text-muted: #6b7280; /* Gray-500 */
+            --color-text-light: #4b5563; /* Darkened from Gray-400 for WCAG AA (4.5:1) */
+            --color-accent: #009aff;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            background-color: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background-color: #e5e7eb;
+            color: #000;
+        }
+
+        /* ACCESSIBILITY */
+        .skip-link {
+            position: absolute;
+            top: -9999px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: #fff;
+            padding: 1rem 2rem;
+            z-index: 100;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-text-main);
+            outline-offset: 4px;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* UTILITIES MAP */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .container-large {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .object-cover { object-fit: cover; }
+        .text-center { text-align: center; }
+
+        /* NAVIGATION */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo {
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            z-index: 10;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover { color: #000; }
+
+        .btn-copy {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #0e0e0e;
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-copy:hover { transform: scale(1.05); }
+        .btn-copy:active { transform: scale(0.95); }
+
+        /* HERO SECTION */
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3rem;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1/1;
+            flex-shrink: 0;
+        }
+
+        .hero-img-inner {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            transform: rotate(-8deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.7s var(--ease-out);
+        }
+
+        .hero-img-inner:hover { transform: rotate(0); }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 42rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            line-height: 1.625;
+            font-weight: 500;
+        }
+
+        .link-inline {
+            color: #3b82f6;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+            transition: color 0.2s;
+        }
+
+        .link-inline:hover { color: #2563eb; }
+
+        /* VIDEO */
+        .video-container {
+            max-width: 1300px;
+            margin: 0 auto 8rem auto;
+            padding: 0 1rem;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: #f9fafb;
+            overflow: hidden;
+        }
+
+        /* PROJECTS */
+        .section-work { padding-bottom: 8rem; }
+        
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-size: 3.75rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .section-subtitle {
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-card {
+            display: block;
+            width: 100%;
+            margin-bottom: 8rem;
+            position: relative;
+        }
+        
+        .project-card:last-child { margin-bottom: 0; }
+
+        .project-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .project-img {
+            transition: transform 0.7s var(--ease-out);
+        }
+
+        .project-card:hover .project-img { transform: scale(1.05); }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .project-overlay { opacity: 1; }
+
+        .view-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: white;
+            color: black;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .project-card:hover .view-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .project-info {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .project-info { opacity: 0.5; }
+
+        .project-title { font-size: 1.5rem; font-weight: 500; }
+        
+        .project-desc {
+            font-size: 1.125rem;
+            color: var(--color-text-light); /* Darkened for accessibility */
+            font-weight: 400;
+            max-width: 28rem;
+        }
+
+        /* ABOUT */
+        .section-about { padding: 8rem 1.5rem; }
+        .about-header { margin-bottom: 3rem; }
+        .about-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-bottom: 8rem;
+        }
+
+        .about-grid {
+            display: grid;
+            gap: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .exp-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .exp-date { font-size: 1.25rem; font-weight: 500; }
+        .exp-details { display: grid; gap: 2rem; }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .footer-content {
+            padding: 6rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-cta {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 0.9;
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 56rem;
+        }
+
+        .footer-links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid #f3f4f6;
+            padding-top: 2rem;
+        }
+
+        .social-links { display: flex; gap: 1.5rem; }
+
+        /* CTA FIXED */
+        .fixed-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 40;
+        }
+
+        .btn-purchase {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-purchase:hover { transform: translateY(-4px); }
+
+        /* ANIMATIONS */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 0.8s var(--ease-out) forwards;
+        }
+        .reveal-delay-1 { animation-delay: 0.1s; }
+        .reveal-delay-2 { animation-delay: 0.2s; }
+        .reveal-delay-3 { animation-delay: 0.3s; }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MEDIA QUERIES */
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+            
+            .hero {
+                padding-top: 12rem;
+                padding-bottom: 8rem;
+                flex-direction: row;
+                align-items: center;
+                gap: 6rem;
+            }
+            .hero-img-wrapper { margin-left: 3rem; }
+            .hero-title { font-size: 5.5rem; } /* 88px */
+            
+            .video-wrapper { height: 850px; }
+            
+            .section-title { font-size: 7.5rem; } /* 120px */
+            
+            .project-info {
+                flex-direction: row;
+                align-items: center;
+            }
+            .project-desc { text-align: right; }
+            
+            .about-intro { flex-direction: row; gap: 6rem; }
+            .about-intro h3 { width: 33.333%; }
+            .about-intro p { width: 66.666%; }
+            
+            .exp-item { flex-direction: row; gap: 8rem; }
+            .exp-date { width: 25%; }
+            .exp-details { width: 75%; grid-template-columns: 1fr 1fr; }
+            
+            .footer-cta { font-size: 6.25rem; } /* 100px */
+            .footer-links { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SKIP LINK -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- NAV -->
+    <nav class="nav-bar" aria-label="Main Navigation">
+        <div class="container nav-content">
+            <a href="#" class="nav-logo">Jay Brown</a>
+
+            <div class="nav-links">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <button type="button" class="btn-copy js-copy-email" aria-label="Copy email address to clipboard">
+                <span class="email-text">j.brown@email.com</span>
+                <!-- SVG Icon Replacement -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.7;">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main id="main" style="overflow-x: hidden;">
+        
+        <!-- HERO -->
+        <section class="container hero">
+            <div class="reveal-up hero-img-wrapper">
+                <div class="hero-img-inner">
+                    <img src="https://framerusercontent.com/images/JQqsD7xecQfWDLwoSTpvjAMyVw.png?scale-down-to=512" 
+                         alt="Abstract 3D shape rotating" 
+                         width="350" height="350"
+                         class="w-full h-full object-cover"
+                         fetchpriority="high">
+                </div>
+            </div>
+
+            <div class="reveal-up reveal-delay-1 hero-text">
+                <h1 class="hero-title">Sr. Product Designer</h1>
+                <div class="hero-desc">
+                    <p>Currently leading the design & strategy of Crosby’s retail point-of-sale tool called <a href="#" class="link-inline">“Encore.”</a></p>
+                    <p style="color: var(--color-text-muted); font-weight: 400; margin-top: 0.25rem;">In my spare time, I build Framer templates and run an online store.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <div class="reveal-up reveal-delay-2 video-container">
+            <div class="video-wrapper">
+                <video autoplay loop muted playsinline poster="https://framerusercontent.com/images/YDjVNDAOvD5YmVUUL9xUCPgIbSw.png" class="w-full h-full object-cover">
+                    <source src="https://framerusercontent.com/assets/qrR62CWXqDhpxD9VshrTGooXZg.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <!-- WORK -->
+        <section id="work" class="container-large section-work">
+            
+            <div class="section-header reveal-up">
+                <h2 class="section-title">Featured work</h2>
+                <p class="section-subtitle">(Scroll to explore)</p>
+            </div>
+
+            <!-- Project 1 -->
+            <div class="reveal-up project-card">
+                <a href="#" aria-label="View Olio case study">
+                    <div class="project-media">
+                        <img src="https://framerusercontent.com/images/R1r7VFivZ1p7eirOLoMdE5NV80M.jpg" 
+                             alt="Olio website interface preview" 
+                             width="1400" height="788"
+                             loading="lazy"
+                             class="w-full h-full object-cover project-img">
+                        
+                        <div class="project-overlay"></div>
+                        <div class="view-btn">View case study</div>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h3 class="project-title">Olio</h3>
+                        <p class="project-desc">A premium Framer portfolio template thoughtfully crafted for UX/UI Designers.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="reveal-up project-card">
+                <a href="#" aria-label="View PromptBox case study">
+                    <div class="project-media" style="aspect-ratio: 4/3;">
+                        <img src="https://framerusercontent.com/images/conknpf49hPAVpbVfu0eEPiE4SM.jpeg" 
+                             alt="PromptBox interface featuring AI art prompts" 
+                             width="1400" height="1050"
+                             loading="lazy"
+                             class="w-full h-full object-cover project-img">
+                        <div class="project-overlay"></div>
+                        <div class="view-btn">View case study</div>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h3 class="project-title">PromptBox</h3>
+                        <p class="project-desc">A creative hub designed for AI Artists, providing a platform to share their AI prompts online.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="reveal-up project-card">
+                <a href="#" aria-label="View Olio Noir case study">
+                    <div class="project-media">
+                        <img src="https://framerusercontent.com/images/h25SyziLUKTHENOdmXtNMuyOHdM.jpg" 
+                             alt="Olio Noir dark mode portfolio interface" 
+                             width="1400" height="788"
+                             loading="lazy"
+                             class="w-full h-full object-cover project-img">
+                        <div class="project-overlay"></div>
+                        <div class="view-btn">View case study</div>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h3 class="project-title">Olio Noir</h3>
+                        <p class="project-desc">A Framer portfolio template thoughtfully crafted for UX/UI Designers looking to make an impression.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="container section-about">
+            <div class="about-header reveal-up">
+                <h2 class="hero-title">About</h2>
+            </div>
+
+            <div class="about-intro reveal-up">
+                <div>
+                    <h3 style="font-size: 1.875rem; font-weight: 500; line-height: 1.2;">Over a decade of experience building thoughtful digital experiences that scale.</h3>
+                </div>
+                <div>
+                    <p style="font-size: 1.25rem; line-height: 1.625; color: var(--color-text-main);">
+                        My name is Jay, and I’m a Senior Product Designer with over a decade of experience crafting thoughtful, user-centered solutions and leading projects that balance strategy with creativity. With a focus on strategic thinking, I excel at guiding cross-functional teams through product iteration. Based in Charlotte, NC, I’m seeking a new team where I can bring my expertise and drive meaningful impact.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="about-grid reveal-up">
+                <!-- Item 1 -->
+                <div class="exp-item">
+                    <div class="exp-date">2021 – Present</div>
+                    <div class="exp-details">
+                        <div>
+                            <h4 style="font-size: 1.25rem; font-weight: 500;">Crosby, Senior UX Designer.</h4>
+                            <span style="color: var(--color-text-muted);">Remote</span>
+                        </div>
+                        <p style="font-size: 1.125rem;">Leading the design and strategy of Crosby's retail POS tool across mobile and in-store platforms.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="exp-item">
+                    <div class="exp-date">2015 – 2021</div>
+                    <div class="exp-details">
+                        <div>
+                            <h4 style="font-size: 1.25rem; font-weight: 500;">Norman & Co, Lead Product Designer.</h4>
+                            <span style="color: var(--color-text-muted);">Remote</span>
+                        </div>
+                        <p style="font-size: 1.125rem;">Led the design and strategy of Norman & Co's core in-car experience, called Scout.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="exp-item">
+                    <div class="exp-date">2012 – 2015</div>
+                    <div class="exp-details">
+                        <div>
+                            <h4 style="font-size: 1.25rem; font-weight: 500;">Gardona, Product Designer.</h4>
+                            <span style="color: var(--color-text-muted);">Remote</span>
+                        </div>
+                        <p style="font-size: 1.125rem;">Launched Gardona's e-scooter rental-sharing web app, and built a centralized evolution of design systems.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="exp-item">
+                    <div class="exp-date">2009 – 2012</div>
+                    <div class="exp-details">
+                        <div>
+                            <h4 style="font-size: 1.25rem; font-weight: 500;">Freelance, Product Designer.</h4>
+                            <span style="color: var(--color-text-muted);">Remote</span>
+                        </div>
+                        <p style="font-size: 1.125rem;">Partnered with a range of clients to create intuitive and innovative product features, specializing in e-commerce experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <h2 class="footer-cta reveal-up">
+                Let's get to know each other
+            </h2>
+
+            <button type="button" class="btn-copy js-copy-email reveal-up reveal-delay-1" style="padding: 1rem 2rem; font-size: 1.125rem; margin-bottom: 8rem;" aria-label="Copy email address">
+                <span class="email-text">J.Brown@email.com</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.7;">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+
+            <div class="footer-links reveal-up reveal-delay-2">
+                <div class="social-links">
+                    <a href="#" class="nav-link" aria-label="Twitter">TW</a>
+                    <a href="#" class="nav-link" aria-label="Instagram">IG</a>
+                    <a href="#" class="nav-link" aria-label="Dribbble">DR</a>
+                </div>
+                <div>
+                    lofi framer template – 25©
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FIXED CTA -->
+    <div class="fixed-cta reveal-up reveal-delay-3">
+        <a href="#" class="btn-purchase">
+            Purchase for $99
+        </a>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailButtons = document.querySelectorAll('.js-copy-email');
+            
+            emailButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const email = "j.brown@email.com";
+                    const textSpan = button.querySelector('.email-text');
+                    const originalText = textSpan.innerText;
+                    
+                    navigator.clipboard.writeText(email).then(() => {
+                        textSpan.innerText = "Email copied!";
+                        setTimeout(() => {
+                            textSpan.innerText = originalText;
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                        // Fallback accessible alert or behavior could go here
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
